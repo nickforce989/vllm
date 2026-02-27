@@ -53,6 +53,16 @@ lora_hf_hub_resolver = "vllm.plugins.lora_resolvers.hf_hub_resolver:register_hf_
 where = ["."]
 include = ["vllm*"]
 
+[tool.cibuildwheel]
+build = "cp3{10,11,12,13}-*"
+skip = "cp313t-*"
+test-command = "python -c \"import vllm; print(vllm.__version__)\""
+build-verbosity = 1
+
+[tool.cibuildwheel.macos]
+archs = ["arm64"]
+environment = { VLLM_TARGET_DEVICE = "cpu", CMAKE_BUILD_PARALLEL_LEVEL = "4", MAX_JOBS = "4", MACOSX_DEPLOYMENT_TARGET = "14.0" }
+
 [tool.ruff.lint.per-file-ignores]
 "vllm/third_party/**" = ["ALL"]
 "vllm/version.py" = ["F401"]

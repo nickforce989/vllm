@@ -1,6 +1,6 @@
 # --8<-- [start:installation]
 
-vLLM has experimental support for macOS with Apple Silicon. For now, users must build from source to natively run on macOS.
+vLLM has experimental support for macOS with Apple Silicon, with pre-built wheels for release versions and source build support for development workflows.
 
 Currently the CPU implementation for macOS supports FP32 and FP16 datatypes.
 
@@ -20,7 +20,14 @@ Currently the CPU implementation for macOS supports FP32 and FP16 datatypes.
 # --8<-- [end:set-up-using-python]
 # --8<-- [start:pre-built-wheels]
 
-Currently, there are no pre-built Apple silicon CPU wheels.
+Pre-built Apple silicon CPU wheels are published on PyPI for release versions.
+
+```bash
+uv pip install vllm --index-strategy unsafe-best-match
+```
+
+If a compatible wheel is not available for your Python/macOS combination yet,
+use the source build instructions below.
 
 # --8<-- [end:pre-built-wheels]
 # --8<-- [start:build-wheel-from-source]
